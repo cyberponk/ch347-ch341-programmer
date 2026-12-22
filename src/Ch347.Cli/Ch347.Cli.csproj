@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>ch347cli</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup><ProjectReference Include="../Ch347.Core/Ch347.Core.csproj" /></ItemGroup>
+</Project>

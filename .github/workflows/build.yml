@@ -1,0 +1,75 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+  # MSBuild takes this as a property: reports and the About window then lead to this repository.
+  RepositoryUrl: ${{ github.server_url }}/${{ github.repository }}
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test tests/Ch347.Tests
+      - run: dotnet test tests/Ch347.App.Tests
+
+  build:
+    needs: test
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: ./build.sh
+      - name: Pack
+        run: |
+          cd dist
+          for r in win-x64 win-x86; do (cd $r && cp ../../LICENSE ../../THIRD-PARTY.md ../../README.md . && zip -qr ../CH347Programmer-$r.zip .); done
+          cp ../LICENSE ../THIRD-PARTY.md ../README.md linux-x64/
+          chmod +x linux-x64/CH347Programmer linux-x64/ch347cli
+          tar czf CH347Programmer-linux-x64.tar.gz -C linux-x64 .
+          sha256sum CH347Programmer-*.zip CH347Programmer-*.tar.gz > SHA256SUMS.txt
+          cat SHA256SUMS.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: CH347Programmer
+          path: |
+            dist/*.zip
+            dist/*.tar.gz
+            dist/SHA256SUMS.txt
+
+  # A tag such as v1.10.0 makes a draft. Somebody looks at it and publishes it by hand.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: CH347Programmer
+      - run: gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --draft --generate-notes *.zip *.tar.gz SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}

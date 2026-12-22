@@ -1,0 +1,110 @@
+<Window xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:l="using:Ch347.App" x:Class="Ch347.App.MainWindow"
+        Width="1080" Height="800" MinWidth="900" MinHeight="600" Background="#F4F5F7" Icon="avares://CH347Programmer/app.png">
+  <Window.Styles>
+    <Style Selector="Button.tool">
+      <Setter Property="MinWidth" Value="51" /><Setter Property="Height" Value="74" /><Setter Property="Padding" Value="3,4" /><Setter Property="VerticalContentAlignment" Value="Top" />
+      <Setter Property="Background" Value="Transparent" /><Setter Property="HorizontalContentAlignment" Value="Center" />
+    </Style>
+    <Style Selector="Button.tool:disabled /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="Transparent" /></Style>
+    <Style Selector="Button.tool:disabled"><Setter Property="Opacity" Value="0.4" /></Style>
+    <Style Selector="Border.box">
+      <Setter Property="BorderBrush" Value="#C9CDD3" /><Setter Property="BorderThickness" Value="1" /><Setter Property="CornerRadius" Value="4" />
+      <Setter Property="Padding" Value="10,8" /><Setter Property="Background" Value="White" />
+    </Style>
+    <Style Selector="Border.side"><Setter Property="Padding" Value="10,5" /></Style>
+    <Style Selector="TextBlock.head"><Setter Property="FontWeight" Value="Bold" /><Setter Property="Foreground" Value="#256F94" /></Style>
+    <Style Selector="ComboBox"><Setter Property="HorizontalAlignment" Value="Stretch" /></Style>
+  </Window.Styles>
+  <DockPanel>
+    <Menu DockPanel.Dock="Top" x:Name="MainMenu" Background="White" />
+    <Border DockPanel.Dock="Top" BorderBrush="#D4D7DC" BorderThickness="0,1" Background="#FAFBFC" Padding="6,3">
+      <WrapPanel x:Name="ToolBar" ItemSpacing="2" />
+    </Border>
+    <Border DockPanel.Dock="Bottom" BorderBrush="#D4D7DC" BorderThickness="0,1,0,0" Background="#FAFBFC" Padding="10,4">
+      <Grid ColumnDefinitions="Auto,Auto,Auto,Auto,*,Auto,Auto" ColumnSpacing="18">
+        <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+          <Ellipse x:Name="OnlineDot" Width="10" Height="10" Fill="#C0392B" />
+          <TextBlock x:Name="OnlineText" />
+        </StackPanel>
+        <TextBlock Grid.Column="1" x:Name="CursorText" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="2" x:Name="SizeText" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="3" x:Name="ChecksumText" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="5" x:Name="CountText" VerticalAlignment="Center" />
+        <Button Grid.Column="6" x:Name="ClearCounts" Padding="10,2" />
+      </Grid>
+    </Border>
+    <ScrollViewer DockPanel.Dock="Left" Width="238" VerticalScrollBarVisibility="Auto">
+      <StackPanel x:Name="Side" Margin="8,8,8,4" Spacing="5">
+        <Border Classes="box side"><StackPanel Spacing="2">
+          <TextBlock Classes="head" x:Name="LChip" />
+          <TextBlock x:Name="LType" /><ComboBox x:Name="TypeBox" Height="30" />
+          <TextBlock x:Name="LManuf" /><l:SearchList x:Name="ManufBox" Height="30" />
+          <TextBlock x:Name="LName" /><l:SearchList x:Name="NameBox" Height="30" />
+          <Grid ColumnDefinitions="*,*" ColumnSpacing="8" Margin="0,6,0,1">
+            <Button x:Name="DetectButton" Height="30" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Classes="accent" />
+            <Button Grid.Column="1" x:Name="FindChipButton" Height="30" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+          </Grid>
+        </StackPanel></Border>
+        <Border Classes="box side"><StackPanel Spacing="2">
+          <TextBlock Classes="head" x:Name="LInfo" />
+          <Grid ColumnDefinitions="Auto,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="1" ColumnSpacing="10">
+            <TextBlock x:Name="LSize" /><TextBlock Grid.Column="1" x:Name="VSize" HorizontalAlignment="Right" />
+            <TextBlock Grid.Row="1" x:Name="LPage" /><TextBlock Grid.Row="1" Grid.Column="1" x:Name="VPage" HorizontalAlignment="Right" />
+            <TextBlock Grid.Row="2" x:Name="LVolt" /><TextBlock Grid.Row="2" Grid.Column="1" x:Name="VVolt" HorizontalAlignment="Right" FontWeight="Bold" />
+            <TextBlock Grid.Row="3" x:Name="LId" /><TextBlock Grid.Row="3" Grid.Column="1" x:Name="VId" HorizontalAlignment="Right" />
+            <TextBlock Grid.Row="4" x:Name="LTested" /><TextBlock Grid.Row="4" Grid.Column="1" x:Name="VTested" HorizontalAlignment="Right" />
+          </Grid>
+        </StackPanel></Border>
+        <Border Classes="box side"><StackPanel Spacing="2">
+          <TextBlock Classes="head" x:Name="LVoltSwitch" />
+          <Grid ColumnDefinitions="*,*" x:Name="VoltChoice">
+            <RadioButton x:Name="V33" GroupName="v" Content="3.3V" />
+            <RadioButton Grid.Column="1" x:Name="V18" GroupName="v" Content="1.8V" />
+          </Grid>
+          <RadioButton x:Name="V50" IsChecked="True" IsVisible="False" IsHitTestVisible="False" Focusable="False" />
+          <TextBlock x:Name="VoltNote" TextWrapping="Wrap" FontSize="12" />
+        </StackPanel></Border>
+        <Border Classes="box side" x:Name="SpeedCard"><StackPanel Spacing="2">
+          <TextBlock Classes="head" x:Name="LSpeed" />
+          <ComboBox x:Name="SpeedBox" />
+          <TextBlock x:Name="SpeedNote" FontSize="12" IsVisible="False" />
+        </StackPanel></Border>
+        <Border Classes="box side" x:Name="SocketCard"><StackPanel Spacing="2">
+          <TextBlock Classes="head" x:Name="LSocket" />
+          <l:SocketView x:Name="Socket" HorizontalAlignment="Left" />
+          <TextBlock x:Name="SocketNote" TextWrapping="Wrap" FontSize="12" />
+        </StackPanel></Border>
+      </StackPanel>
+    </ScrollViewer>
+    <Grid x:Name="Rows" Margin="0,8,8,8">
+      <Grid.RowDefinitions>
+        <RowDefinition Height="6*" MinHeight="90" /><RowDefinition Height="5" /><RowDefinition Height="4*" MinHeight="70" /><RowDefinition Height="Auto" />
+      </Grid.RowDefinitions>
+      <Border Classes="box" Padding="0" ClipToBounds="True">
+        <l:HexPanel>
+          <l:HexView x:Name="Hex" />
+          <l:Overview x:Name="Map" />
+          <ScrollBar x:Name="HexBar" Orientation="Vertical" AllowAutoHide="False" />
+        </l:HexPanel>
+      </Border>
+      <GridSplitter Grid.Row="1" Background="Transparent" />
+      <Grid Grid.Row="2" x:Name="Lower">
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" MinWidth="140" /><ColumnDefinition Width="6" /><ColumnDefinition Width="*" MinWidth="200" />
+        </Grid.ColumnDefinitions>
+        <Border Classes="box" Padding="8,6">
+          <ScrollViewer x:Name="LogScroll" HorizontalScrollBarVisibility="Disabled">
+            <SelectableTextBlock x:Name="LogBox" TextWrapping="Wrap" FontSize="12.5" LineHeight="19" />
+          </ScrollViewer>
+        </Border>
+        <GridSplitter Grid.Column="1" Background="Transparent" />
+        <Border Grid.Column="2" Classes="box" Padding="10,6"><l:InfoPanel x:Name="Info" /></Border>
+      </Grid>
+      <Grid Grid.Row="3" ColumnDefinitions="*,48" Margin="0,8,0,0">
+        <ProgressBar x:Name="Bar" Height="14" Minimum="0" Maximum="1000" />
+        <TextBlock Grid.Column="1" x:Name="BarText" HorizontalAlignment="Right" VerticalAlignment="Center" />
+      </Grid>
+    </Grid>
+  </DockPanel>
+</Window>

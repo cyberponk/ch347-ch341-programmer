@@ -1,0 +1,17 @@
+bin/
+obj/
+dist/
+TestResults/
+*.stackdump
+.vs/
+.vscode/
+*.user
+
+# WCH's driver libraries come with WCH's driver and are not ours to pass on.
+windows/*.DLL
+
+# What was read from chips. Firmware is not ours to publish either.
+*.bin
+*.rom
+debug.log*
+crash.log

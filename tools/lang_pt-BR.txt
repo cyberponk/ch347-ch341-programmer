@@ -1,0 +1,438 @@
+ErrChipList|A lista de chips tem um erro na linha {0}.
+ErrChipLost|O chip parou de responder. Verifique se ele está bem encaixado no soquete e tente de novo.
+ErrEepromWrite|A EEPROM não aceitou os dados no endereço {0}h. Ela está protegida contra gravação (pino WP)?
+ErrEraseFailed|Não foi apagado: o endereço {0}h ainda contém dados. O chip pode estar protegido contra gravação ou não suportar este comando de apagamento.
+ErrFileEmpty|O arquivo não tem dados.
+ErrFileTooBig|O arquivo é grande demais (limite de 256 MB).
+ErrFillRange|O intervalo está fora do buffer.
+ErrHexEnd|O arquivo HEX está incompleto: falta o registro final.
+ErrHexLine|A linha {0} não é Intel HEX válido.
+ErrHexSum|A linha {0} do arquivo HEX tem checksum errado. O arquivo está danificado.
+ErrMergeCount|Escolha pelo menos dois arquivos.
+ErrMergeOverlap|“{0}” se sobrepõe a “{1}”. Altere um endereço inicial.
+ErrNoChip|Nenhum chip encontrado. Verifique se ele está no soquete certo, se o pino 1 está do lado correto e se a tensão está certa.
+ErrNoData|Não há dados para gravar. Abra um arquivo primeiro.
+ErrNoDevice|O gravador não está conectado.
+ErrNoDll|{0} não foi encontrado. Instale o driver do CH347 ou coloque o arquivo ao lado deste programa.
+ErrNoEeprom|Nenhuma EEPROM responde. Verifique se ela está no soquete 24xx e na posição certa.
+ErrNoLibusb|A libusb-1.0 não está instalada.
+ErrProtected|O chip está protegido contra gravação e não pôde ser desbloqueado (status {0}h). O pino WP pode estar em nível baixo.
+ErrRange|O intervalo de endereços está fora do chip ({0}).
+ErrTimeout|O chip ainda estava ocupado depois de {0} segundos.
+ErrUnstableId|O chip dá um ID diferente a cada vez. Limpe os contatos ou escolha uma velocidade SPI menor.
+ErrUsbAnswer|O gravador deu uma resposta inesperada. Desconecte, conecte de novo e tente outra vez.
+ErrUsbBusy|O gravador está sendo usado por outro programa. Feche-o primeiro.
+ErrUsbCode|Erro USB {0}.
+ErrUsbDll|O gravador não executou um comando.
+ErrUsbGone|O gravador foi desconectado.
+ErrUsbPermission|O gravador está conectado, mas você não tem permissão para usá-lo. Instale a regra udev da pasta “linux”.
+ErrUsbShort|Nem todos os dados passaram pela USB.
+ErrUsbTimeout|O gravador não respondeu a tempo.
+ErrVerifyAt|A gravação falhou no endereço {0}h: o chip contém outro valor.
+ErrVoltage|A tensão não foi alterada.
+ErrWriteEnable|O chip não permite gravação. Verifique os contatos, a tensão e o pino WP.
+ErrWrongChip|O chip no soquete tem o ID {0}, mas {1} tem {2}. Clique em Detectar ou desmarque “Verificar ID” nas opções do Auto.
+LogBackup|Salvando um backup do chip...
+LogBackupOk|Backup salvo. {0} s
+LogBackupFile|Arquivo de backup: {0}
+LogBlank|Verificando se o chip está vazio...
+LogBlankOk|O chip está vazio. {0} s
+LogBlankNo|O chip não está vazio: primeiro dado no endereço {0}h.
+LogBlockErase|O chip não tem comando para apagar tudo. Apagando bloco a bloco.
+LogCapHeader|Arquivo de cápsula: o cabeçalho de {0}h bytes foi removido.
+LogCapNoHeader|Este arquivo .cap não tem um cabeçalho reconhecível e foi carregado sem alterações.
+LogErase|Apagando...
+LogEraseOk|Apagado. {0} s
+LogEraseContinues|A espera foi interrompida, mas o chip termina de apagar sozinho. Deixe-o no soquete por um minuto.
+LogHexOrigin|O arquivo HEX começa em {0}h. Esse endereço agora é 0.
+LogIdCheck|Verificando o ID do chip...
+LogIdCheckOk|O ID do chip está certo. {0} s
+LogIdDiffers|O chip no soquete tem o ID {0}, que não é o de {1} ({2}).
+LogIdUnknown|O chip não informa ID, então não é possível verificá-lo.
+LogUnlocked|O chip estava protegido contra gravação (status {0}h). A proteção foi removida.
+LogUnlockedTemp|O chip estava protegido contra gravação (status {0}h). Desbloqueado até ser religado.
+LogVerify|Verificando...
+LogVerifyOk|Verificado: o chip é igual ao buffer. {0} s
+LogVerifyFail|A verificação falhou. Bytes diferentes: {0}. Primeiro em {1}h: buffer {2}, chip {3}.
+LogWrite|Gravando...
+LogWriteOk|Gravado. {0} s
+LogRead|Lendo...
+LogReadOk|{1} lidos. {0} s
+LogSmart|Gravando os blocos alterados...
+LogSmartOk|{1} de {2} blocos alterados e verificados. {0} s
+LogEraseRange|Apagando de {0}h a {1}h...
+LogEraseRangeOk|O intervalo foi apagado. {0} s
+LogConnected|Gravador conectado: {0}, nº de série {1}.
+LogDisconnected|Gravador desconectado.
+LogVoltage|Tensão para chips 25xx: {0}.
+LogOpened|{0} aberto ({1}).
+LogSaved|{0} salvo ({1}).
+LogSelected|Chip: {0} {1}, {2}.
+LogDetected|Encontrado {0} {1}, {2}. ID {3}.
+LogDetectedMany|O ID {0} pertence a {1} chips. Escolha o que está impresso no seu chip.
+LogDetectedSfdp|O ID {0} não está na lista, mas o chip se descreve: {1}.
+LogDetectedUnknown|Um chip responde com o ID {0}, mas ele não está na lista. Escolha manualmente um chip parecido.
+LogUniqueId|Número de fábrica: {0}
+LogSizeDiffers|O chip informa {0}, mas a lista diz {1}.
+LogEepromAnswers|Uma EEPROM responde no soquete 24xx. Ela não tem ID: escolha o nome dela na lista.
+LogNoChip18|Nenhum chip encontrado em 1,8 V. Se o seu for de 3,3 V, mude para 3.3V e tente de novo.
+LogStopped|Parado.
+LogFail|Falhou: {0}
+LogAutoOk|Auto concluído. {0} s
+LogTooBig|O arquivo ({0}) é maior que o chip ({1}).
+LogMerged|{0} arquivos unidos, {1}.
+LogCompareSame|O buffer e o arquivo são iguais.
+LogCompareDiff|Bytes diferentes: {0}. Primeiro em {1}h. As diferenças estão marcadas em vermelho.
+LogWaiting|Aguardando o próximo chip. Clique em Parar para terminar.
+LogRemoveChip|Retire o chip.
+LogDemo|Modo demonstração: placa e chip simulados. Nada real é alterado.
+AppTitle|Gravador CH347
+MenuFile|_Arquivo
+MenuProgrammer|_Gravador
+MenuBuffer|_Buffer
+MenuOperation|_Operação
+MenuAutoOptions|Opções do Au_to
+MenuTools|_Ferramentas
+MenuLanguage|_Idioma
+MenuHelp|Aj_uda
+Open|Abrir
+OpenDots|Abrir...
+Save|Salvar
+SaveAs|Salvar como...
+Merge|Unir arquivos...
+Insert|Carregar um arquivo em um endereço...
+Exit|Sair
+Undo|Desfazer
+Redo|Refazer
+Fill|Preencher
+FillDots|Preencher...
+Find|Localizar
+FindDots|Localizar...
+FindNext|Localizar próximo
+Goto|Ir para...
+Auto|Auto
+Blank|Chip vazio?
+Erase|Apagar
+Write|Gravar
+Read|Ler
+Verify|Verificar
+Stop|Parar
+Detect|Detectar
+SmartWrite|Gravar só os blocos alterados
+ReadRange|Ler um intervalo...
+EraseRange|Apagar um intervalo...
+Series|Série: Auto a cada chip novo
+SpiSpeed|Velocidade SPI
+IdCheck|Verificar ID
+BackupFirst|Salvar um backup antes
+Compare|Comparar o buffer com um arquivo...
+Checksums|Checksums...
+DeviceInfo|Informações do gravador...
+UserChips|Adicionar outros chips...
+DebugLog|Log de depuração
+OpenDebugLog|Abrir o log de depuração
+Demo|Modo demonstração (sem hardware)
+Manual|Como usar
+About|Sobre
+Chip|Chip
+Type|Tipo:
+Manufacturer|Fabricante:
+Name|Nome:
+SelectType|Escolha o tipo
+SelectManufacturer|Escolha o fabricante
+SelectChip|Escolha o chip
+ChipInfo|Dados do chip
+Size|Tamanho:
+PageSize|Página:
+Voltage|Tensão:
+ChipId|ID:
+VoltageSwitch|Tensão
+Clear|Zerar
+Counts|Bons: {0}   Com falha: {1}
+Online|Conectado
+Offline|Não conectado
+BoardLocked|(bloqueado)
+BoardAway|(não conectado)
+BoardNone|Nenhum gravador conectado
+ErrBoardAway|O gravador escolhido ({0}) não está conectado. Conecte-o ou escolha outro no menu Gravador.
+OnlineBusy|Em uso por outro programa
+Checksum|Checksum: {0}h
+BufferSize|Buffer: {0}
+Cursor|Endereço: {0}h
+Ok|OK
+Cancel|Cancelar
+Yes|Sim
+No|Não
+Close|Fechar
+Add|Adicionar...
+Remove|Remover
+StartAddress|Endereço inicial (hex):
+Length|Comprimento (hex):
+FillValue|Valor (hex):
+Random|Aleatório
+FindWhat|Localizar:
+AsHex|Bytes em hex
+AsText|Texto
+GotoAddress|Endereço (hex):
+BadAddress|Esse endereço não é válido.
+BadHex|Digite pares de dígitos hexadecimais, por exemplo 55 AA.
+NotFound|Não encontrado.
+SearchHint|Nome, fabricante ou ID
+FindChip|Localizar um chip
+ChooseChip|Qual é o chip?
+UnsavedAsk|O buffer tem alterações não salvas. Continuar sem salvar?
+EraseAsk|Apagar o chip inteiro? Todos os dados serão perdidos.
+EraseRangeAsk|Blocos inteiros são apagados: de {0}h a {1}h. Continuar?
+VoltageUpAsk|Mudar para 3,3 V? Isso destrói um chip de 1,8 V. Confira antes a marcação no chip.
+VoltageHighAsk|{0} é um chip de 1,8 V, mas a placa fornece 3,3 V. Mudar para 1,8 V agora?
+VoltageLowAsk|{0} é um chip de 3,3 V, mas a placa fornece 1,8 V. Mudar para 3,3 V agora? Só diga sim se o chip no soquete for mesmo de 3,3 V.
+VoltageHighStop|{0} é um chip de 1,8 V e a placa fornece 3,3 V.
+TooBigAsk|O buffer ({0}) é maior que o chip ({1}). Usar só os primeiros {1}?
+SelectChipFirst|Escolha um chip primeiro.
+MergeTitle|Unir arquivos
+MergeHint|Defina o endereço inicial de cada arquivo. Os espaços vazios recebem o valor de preenchimento.
+DropHint|Abra um arquivo, solte um aqui ou leia um chip.
+UserChipsText|Adicione seus chips a este arquivo, um por linha. Eles aparecem depois de reiniciar o programa.\n{0}
+AboutText|Gravador CH347 {0}\n\nUma versão aberta e reescrita do “CH347 High-Speed Programmer” da YaoJie para a placa V2.13.\nO código-fonte completo acompanha o programa.
+ManualText|1. Coloque o chip no soquete e clique em Detectar. A placa começa em 1,8 V, seguro para qualquer chip.\n2. Se o seu chip for de 3,3 V, escolha 3.3V. Chips 24xx sempre recebem 5 V. (Um gravador CH341A não muda a tensão: use-o somente com chips de 3,3 V.)\n3. Clique em Ler 3x e salve o arquivo. Esse é o seu backup, lido até três leituras ficarem iguais.\n4. Abra o arquivo que deseja gravar e clique em Auto. Ele verifica o ID, apaga, grava e confere. Escolha as etapas em Opções do Auto.\n\nVisualização hex: digite para alterar bytes, Tab alterna entre hex e texto, Ctrl+Z desfaz, Ctrl+F localiza, Ctrl+B cria um marcador. Depois de uma verificação com falha, os bytes diferentes ficam em vermelho.\n\n“Gravar só os blocos alterados” deixa o resto do chip como está e é muito mais rápido para pequenas alterações. O cartão no canto inferior direito mostra as partições do buffer; cada uma pode ser salva, substituída ou gravada separadamente. Configurações do U-Boot encontradas ali podem ser editadas; o checksum é corrigido.
+ErrNoSpiEeprom|Nenhuma EEPROM 25/95 responde. Verifique o soquete, o pino 1 e a tensão. Modelos de 5 V podem não funcionar em 3,3 V.
+ErrDataFlashPage|Este chip está configurado para páginas de {1} bytes, mas o tipo escolhido usa {0}. Escolha a outra entrada deste chip na lista.
+ErrNandEcc|Não foi possível ligar a correção de erros do chip.
+LogNandEcc|A página em {0}h tem mais erros do que o chip consegue corrigir. Os dados dela não são confiáveis.
+LogNandEccSum|Páginas com erros que não puderam ser corrigidos: {0}.
+LogBadBlock|O bloco em {0}h está marcado como defeituoso neste chip e foi pulado. Os dados do buffer nesse ponto não estão no chip.
+LogReadTry|Leitura número {0}...
+LogReadRetry|Esta leitura falhou e será repetida: {0}
+LogReadSame|CRC32 {0}: {1} de {2} leituras iguais.
+LogReadDiffers|CRC32 {0}: diferente das leituras anteriores ({1} de {2}). O contato pode estar ruim.
+LogRead3Ok|Três leituras idênticas, portanto os dados estão certos: {1}. {0} s
+LogReadBlank|Tudo o que foi lido é FF: o chip está vazio ou sem bom contato.
+LogSpiEepromAnswers|Uma EEPROM 25/95 responde no soquete 25xx. Ela não tem ID: escolha o nome dela na lista.
+LogPart|Gravando “{0}” (de {1}h a {2}h)...
+LogPartOk|“{3}” gravada e verificada: {1} de {2} blocos alterados. {0} s
+LogPartSaved|“{0}” salva como {1}.
+LogPartLoaded|{1} carregado em “{0}” no buffer. Clique em Gravar ao lado para passar ao chip.
+Read3|Ler 3x
+HintOpen|Abre um arquivo. Você também pode soltá-lo na janela.
+HintSave|Salva o buffer em um arquivo.
+HintFill|Preenche o buffer, ou parte dele, com um valor ou com bytes aleatórios. O chip não é alterado.
+HintAuto|Executa em sequência as etapas marcadas em Opções do Auto: verificar ID, backup, apagar, conferir se está vazio, gravar, verificar.
+HintBlank|Confere se o chip está vazio (todos os bytes FF). Não altera nada.
+HintErase|Apaga o chip inteiro. Pergunta antes.
+HintWrite|Grava o buffer no chip. Pergunta se deve apagar antes e verificar depois.
+HintRead|Lê o chip inteiro para o buffer.
+HintRead3|Lê várias vezes até três leituras ficarem idênticas. Leituras com falha são repetidas até você clicar em Parar.
+HintVerify|Compara o chip com o buffer. As diferenças ficam em vermelho.
+HintStop|Para a operação atual.
+Recommended|Recomendada para {0}: {1}
+VoltageFixed|5 V (fixa)
+VoltageFixedNote|O soquete 24xx sempre fornece 5 V.
+VoltageMax36|{0} suporta no máximo 3,6 V. Os 5 V deste soquete podem destruí-lo.
+VoltageMax36Ask|{0} suporta no máximo 3,6 V, mas o soquete 24xx sempre fornece 5 V. Isso pode destruir o chip. Continuar mesmo assim?
+VoltageNeeds5|{0} foi feito para 5 V. Este soquete fornece no máximo 3,3 V, então ele pode não responder.
+DataFlashPins|Os chips AT45 têm pinagem diferente dos 25xx. Nunca coloque um direto no soquete: use um adaptador com fios.
+SpeedFixed|1,875 MHz, fixa para este tipo
+AutoSetup|O que o Auto deve fazer?
+AutoSetupText|O Auto executa estas etapas em sequência. Você pode mudá-las depois em Opções do Auto.
+AutoNothing|Marque pelo menos uma etapa.
+AutoAsk|O Auto vai alterar o chip {0}.\n\nEtapas: {1}\n\nO conteúdo atual do chip será perdido. Continuar?
+AutoAskNoBackup|“Salvar um backup antes” está desligado.
+SeriesAsk|Isso se repete para cada chip que você colocar, sem perguntar de novo.
+Start|Iniciar
+Info|Dados no buffer
+InfoEmpty|Leia um chip ou abra um arquivo para ver aqui os checksums e as partições.
+InfoSource|Origem
+InfoChip|lido de {0}
+InfoEdited|(alterado)
+InfoSize|Tamanho
+InfoUsed|Em uso
+InfoUsedText|{0} % diferente de FF
+InfoFits|Chip
+InfoFitsYes|mesmo tamanho de {0}
+InfoFitsNo|difere de {0} em {1}: confira o tipo
+InfoTable|Partições ({0})
+InfoFound|Conteúdo encontrado (sem tabela de partições)
+InfoNone|Nenhuma partição reconhecida.
+PartGoTo|Mostra esta parte na visualização hex
+BaseAsk|Os dados no buffer são uma parte lida a partir do endereço {0}h. Usar esse endereço?\n\nNão: usar o início do chip (endereço 0).
+CopyTooBig|Grande demais para a área de transferência (limite de 4 MB). Salve como arquivo.
+ErrClipboard|A área de transferência está em uso por outro programa. Tente de novo.
+ErrUnexpected|Erro inesperado: {0} Seus dados continuam aqui. Detalhes: {1}
+PartSave|Salvar como arquivo...
+PartLoad|Carregar um arquivo nela...
+PartWriteHint|Grava só esta parte no chip
+PartWriteAsk|Gravar só “{0}” no chip?\n\nOs endereços {1}h a {2}h ({3}) de {4} recebem o que o buffer contém ali. O resto do chip fica como está.
+PartSizeWarn|Cuidado: o buffer ({0}) e o chip ({1}) têm tamanhos diferentes. Tem certeza de que esta imagem é deste chip?
+PartTooBig|O arquivo ({0}) é maior que “{1}” ({2}).
+PartSmallAsk|O arquivo ({0}) é menor que “{1}” ({2}). Preencher o resto com FF?
+OnlineTo|Conectado a {0} (v{1})
+SearchList|Digite para pesquisar
+AboutBy|Feito por {0}
+AboutSource|Código-fonte e novas versões
+AboutThanks|Agradecimentos ao IMSProg, ao AsProgrammer (UsbAsp-flash) e ao kernel Linux, cujos dados de chips foram usados, e à YaoJie e à WCH pelo hardware e pelo driver.
+InfoText|Nome: {0}\nNúmero de série: {1}\nFirmware: {2}\nDriver: {3}\nTensão para chips 25xx: {4}
+ErrVoltageFixed|O {0} não consegue mudar a tensão: ele sempre fornece {1} V.
+ErrReadsDiffer|O chip devolve dados diferentes a cada leitura. Limpe os contatos ou escolha uma velocidade SPI menor.
+ErrNotBlank|O chip tem outros dados em {0}h ou logo depois, então precisa ser apagado antes. Nada foi gravado.
+ErrBackupFile|O arquivo de backup {0} não contém o que foi lido. O chip não foi alterado.
+LogNoSmallErase|Este chip não tem apagamento de 4 KB. Usando blocos maiores; os dados ao redor são preservados.
+LogErasesMore|Este chip apaga mais de {0} de uma vez. Os dados ao redor foram restaurados; continuando com blocos maiores.
+LogRoom|Verificando se o chip aceita os dados sem ser apagado...
+LogRoomOk|Há espaço para os dados. {0} s
+LogRescue|O bloco em {0}h não pôde ser gravado por completo. O conteúdo anterior foi salvo em {1}. Para restaurar: “Carregar um arquivo em um endereço” com {0} e depois “Gravar só os blocos alterados”.
+LogIdleVoltage|Sem uso por um tempo: a tensão voltou para 1,8 V, segura para qualquer chip.
+LogCh341|Esta placa não consegue mudar a tensão. Ela fornece 3,3 V, e muitas placas CH341A têm até 5 V nos pinos de dados: meça antes de usar com um chip valioso. Nunca coloque um chip de 1,8 V sem um adaptador de 1,8 V.
+IdleVoltage|Voltar para 1,8 V quando parado
+VoltageOnly33|3,3 V (fixa)
+VoltageCh341Note|Esta placa não permite mudar. Em muitas placas CH341A os pinos de dados têm 5 V.
+VoltageAdapter|{0} é um chip de 1,8 V. Use somente com um adaptador de 1,8 V.
+VoltageAdapterAsk|{0} é um chip de 1,8 V, mas esta placa sempre fornece 3,3 V ou mais. Isso destrói o chip. Há um adaptador de 1,8 V entre a placa e o chip?
+VoltageMax36Measure|{0} suporta no máximo 3,6 V, e muitas placas CH341A têm 5 V nos pinos de dados. Continue somente se você mediu 3,3 V neles. Continuar?
+SpeedCh341|Cerca de 1,5 MHz, fixa nesta placa
+WriteAsk|Gravar {0} em {1}, a partir do endereço {2}h.
+WriteErase|Apagar o chip inteiro antes
+WriteEraseOn|Tudo o que está no chip será perdido, também fora da parte gravada.
+WriteEraseOff|Só funciona onde o chip está vazio. Isso é verificado antes de gravar.
+WriteNoErase|Este tipo não precisa ser apagado. Só mudam os bytes desses endereços.
+WriteVerify|Verificar depois
+FindPrevious|Localizar anterior
+FindAll|Localizar todos
+AsText16|Texto, 2 bytes por caractere (UTF-16)
+IgnoreCase|Ignorar maiúsculas e minúsculas
+BadText|Digite um texto sem caracteres especiais.
+FoundMany|Encontrados: {0}. Clique em um para ir até ele.
+FoundLimit|São mostrados os primeiros {0}. Clique em um para ir até ele.
+BookmarkDots|Marcador...
+Bookmarks|Marcadores
+BookmarkName|Nome:
+BookmarkRemove|Remover este marcador
+StatusDots|Proteção e status...
+StatusHead|{0}. Somente leitura, nada foi alterado.
+StReg|{0} = {1}h ({2})
+StNone|Este tipo não tem registrador de status, então não há bits de bloqueio para mostrar.
+StFree|Nada está protegido contra gravação.
+StLocked|Protegido contra gravação: {0}h até {1}h ({2}).
+StSomeLocked|Uma parte do chip, ou todo ele, está protegida contra gravação.
+StBlockLocks|Neste modo os blocos também podem ser bloqueados um a um. Ao ligar, todos ficam bloqueados.
+StRegFree|A proteção pode ser alterada por comando.
+StWpPin|Enquanto o pino WP estiver em nível baixo, a proteção não pode ser alterada.
+StUntilPower|A proteção está bloqueada até o chip ser desligado.
+StForEver|A proteção está bloqueada, na maioria dos fabricantes para sempre. A parte protegida não pode mais ser alterada.
+StOtpLocked|O registrador de segurança {0} está bloqueado para sempre. A memória normal não é afetada.
+StQuadOn|Modo quad ligado: os pinos WP e HOLD são linhas de dados.
+StQuadOff|Modo quad desligado.
+StNandLocked|Protegido contra gravação. Isso é normal em NAND ao ligar e é liberado na hora de gravar.
+StEccOn|A correção de erros do chip está ligada.
+StEccOff|A correção de erros do chip está desligada.
+StPage|O tamanho de página para este ID é de {0} bytes.
+EnvDots|Configurações do U-Boot...
+EnvTitle|Configurações do U-Boot
+EnvHint|Uma configuração por linha: nome=valor. O checksum é corrigido automaticamente. Só o buffer muda; grave no chip depois.
+EnvPlace|{0}h, {1}
+EnvInUse|em uso
+EnvOld|cópia antiga
+EnvUsed|{0} de {1} bytes usados
+EnvNone|Nenhuma configuração do U-Boot reconhecida no buffer. Pode estar comprimida ou criptografada.
+EnvOdd|Estas configurações não podem ser mostradas como texto sem perda, então não podem ser editadas aqui.
+EnvBadLine|Linha {0}: escreva nome=valor, sem espaços no nome.
+EnvBadChar|Linha {0}: o caractere “{1}” não pode ser gravado.
+EnvTwice|Linha {0}: “{1}” aparece duas vezes.
+EnvTooLong|Longo demais por {0} bytes.
+LogEnvSet|Configurações do U-Boot alteradas no buffer, checksum corrigido. Para gravar no chip: “Gravar só os blocos alterados”.
+Boot|Bootloader
+BootNone|Nenhum bootloader conhecido reconhecido.
+BootSaved|Configurações em {0}h, {1} (checksum correto)
+BootBuiltIn|Configurações embutidas no U-Boot em {0}h, {1}. São usadas enquanto não houver outras salvas.
+BootApply|Aplicar
+BootDiscard|Descartar
+BootAsText|Editar como texto...
+BootChanged|Alterado, ainda não aplicado.
+BootApplyHint|Coloca as alterações no buffer e corrige os checksums. Depois grave o buffer no chip.
+BootPendingAsk|O cartão do bootloader tem alterações não aplicadas. Elas não estão no buffer. Continuar sem elas?
+BootStale|O buffer mudou nesse meio tempo. Confira as configurações e repita a alteração.
+EspMode|Modo da flash
+EspSize|Tamanho da flash
+EspFreq|Velocidade da flash
+EspSigned|Este bootloader é assinado (secure boot), então não pode ser alterado.
+LogEspSet|Configurações do bootloader ESP32 alteradas no buffer, hash corrigido. Para gravar no chip: “Gravar só os blocos alterados”.
+EnvBuiltInAsk|Estas configurações fazem parte do próprio programa U-Boot. Um erro aqui pode impedir o aparelho de iniciar, e então só um gravador como este consegue consertar. Guarde um backup do chip inteiro.\n\nAlterar no buffer?
+EnvBuiltInTag|embutidas
+FoundOnly|Não encontrado em nenhum outro lugar.
+HintFind|Procura bytes ou texto no buffer. Os bytes selecionados já vêm preenchidos.
+HintFindPrevious|Vai para a ocorrência anterior.
+HintFindNext|Vai para a próxima ocorrência.
+MapHint|Visão geral dos bytes ao redor. Azul: letras, verde: números e sinais, roxo: 01-1F, cinza: 80-FE, cinza-claro: 00, branco: FF. Clique para ir até lá, arraste para rolar.
+PrevBookmark|Marcador anterior
+NextBookmark|Próximo marcador
+HintPrevBookmark|Vai para o marcador antes deste ponto.
+HintNextBookmark|Vai para o marcador depois deste ponto.
+BookmarkColor|Cor:
+BookmarkEdit|Alterar este marcador
+Socket|Soquete
+SocketChoose|Escolha um tipo para ver onde o chip vai.
+Socket25|Na metade longe da alavanca, com o chanfro voltado para ela.
+Socket24|Na metade ao lado da alavanca, com o chanfro voltado para ela. Aqui há 5 V!
+SocketAdapter|Não encaixe direto: o AT45 precisa de adaptador.
+ErrChipVoltage|Linha {0} da lista de chips: a tensão {1} não é possível. Deve ser 1800, 3300 ou 5000.
+ErrCantSave|Não é possível salvar um arquivo com este nome: {0}
+VoltageRaiseStop|O chip é do tipo 1,8 V ({0}), então a placa continua em 1,8 V. 3,3 V o destruiria.
+LogLooksHex|Este arquivo contém texto Intel HEX, mas não se chama .hex, então foi carregado como está. Renomeie para .hex para obter os dados.
+LogLooksSrec|Este arquivo contém texto Motorola S-record, que este programa não converte. Foi carregado como está. Converta antes para .bin ou .hex.
+LogFileWait|Aguardando {0}...
+VoltageRaiseShared|Este ID pertence a chips de 1,8 V ({0}) e de 3,3 V ({1}). Informe qual é o seu para a placa fornecer a tensão certa. Até lá ela fica em 1,8 V.
+Tested|Testado:
+TestedYes|sim
+TestedHere|funcionou aqui
+TestedRead|só leitura
+TestedNo|ainda não
+TestedTip|Ninguém informou ainda que este chip funciona. Os dados vêm da lista de chips. Um relato ajuda o próximo usuário: Ferramentas > Relatar este chip.
+UntestedAsk|Ninguém informou ainda que a gravação do {0} funciona. O tamanho, os comandos e a tensão vêm da lista de chips e podem estar errados.\n\nConfira a marcação e o datasheet e faça antes um backup (Ler 3x). Continuar?
+GoOn|Continuar
+BoardDots|Qual placa CH347...
+BoardAsk|Esta placa CH347 é a YaoJie V2.13, que alterna entre 1,8 V e 3,3 V?\n\nEm outra placa o programa não consegue trocar a tensão. Um chip de 1,8 V receberia então 3,3 V, o que o destrói. Se não tiver certeza, responda Não.\n\nIsto só é perguntado uma vez. Pode ser alterado em Ferramentas > Qual placa CH347.
+LogOtherBoard|Esta placa CH347 é tratada como uma sem troca de tensão: 3,3 V. Não coloque um chip de 1,8 V sem adaptador de 1,8 V. Para mudar: Ferramentas > Qual placa CH347.
+ReportDots|Relatar este chip...
+AskReports|Oferecer relatos de chips novos
+ReportIntro|Um relato sobre o {0} para o projeto no GitHub, para que outros saibam se ele funciona.
+ReportWorked|O {0} foi gravado e comparado sem erro. Ninguém informou isso ainda para esta placa. Quer avisar o projeto, para que ele seja marcado como testado?
+ReportFailed|A operação no {0} falhou. Se os contatos estão limpos e o chip está bom, os dados dele na lista podem estar errados. Quer avisar o projeto?
+ReportConsent|Este programa não envia nada. O botão abre o GitHub no navegador com este texto preenchido; ele só é publicado se você o enviar lá, com o seu nome do GitHub, visível para todos. Você pode mudar o texto antes. Ele não contém o conteúdo do chip, nomes de arquivos nem números de série.
+ReportConsentCopy|Este programa não envia nada. O texto não contém o conteúdo do chip, nomes de arquivos nem números de série.
+ReportOpen|Abrir o GitHub
+ReportCopy|Copiar
+ReportNever|Não perguntar mais
+ReportNo|Agora não
+LogReportCopied|O relato foi copiado.
+AboutLicense|Software livre sob a GNU General Public License, versão 3 ou posterior. Sem nenhuma garantia.
+SecDots|Registradores de segurança...
+SecHint|Memória extra do {0}, separada do conteúdo normal. Aparelhos podem guardar ali números de série ou chaves. Apagar o chip não a apaga. Este programa nunca trava um registrador.
+SecItem|Registrador {0}, {1} bytes
+SecItemLocked|travado
+SecItemBlank|vazio
+SecChanged|{0} bytes a gravar
+SecAsk|Gravar o registrador de segurança {0} do {1}? O conteúdo antigo é salvo antes na pasta de backup.
+SecNone|O {0} não tem registradores de segurança que este programa possa usar.
+SecLocked|O registrador {0} está travado para sempre. Só pode ser lido.
+SecTooBig|Isso é mais do que os {0} bytes do registrador.
+SecVerify|O registrador de segurança {0} difere do que foi gravado, primeiro em {1}h.
+SecOther|Gravar o registrador de segurança {0} também mudou o registrador {1}. Este chip tem outra organização; não use esta função com ele.
+LogSecOk|Registrador de segurança {0} gravado e verificado.
+SpdDots|Módulo de memória (SPD)...
+SpdNone|O buffer não começa com o SPD de um módulo de memória (SDR a DDR5).
+SpdMaker|Código do fabricante
+SpdPart|Número da peça
+SpdSerial|Número de série
+SpdDate|Ano e semana
+SpdHex|8 dígitos hex
+SpdDateHint|AASS, p. ex. 2407
+SpdSumOk|As somas de verificação estão certas.
+SpdSumBad|Uma soma de verificação está errada. Aplicar corrige.
+SpdShort|Os dados terminam antes da parte com fabricante, número da peça e número de série.
+SpdTimingNote|Tempos menores deixam a memória mais rápida e podem impedir o computador de ligar. Guarde o arquivo original.
+SpdVoltageNote|Isto muda só o buffer. Os chips SPD de módulos DDR3 a DDR5 não suportam os 5 V do soquete 24xx: leia e grave só com alimentação de 3,3 V (DDR5: 1,8 V).
+SpdMakerBad|O código do fabricante deve ter 4 dígitos hex, p. ex. 80CE para Samsung.
+SpdPartBad|O número da peça pode ter até {0} letras, dígitos e sinais simples.
+SpdSerialBad|O número de série deve ter 8 dígitos hex.
+SpdDateBad|Informe ano e semana com 4 dígitos, p. ex. 2407. As semanas vão de 01 a 53.
+SpdTimingBad|O tempo de {0} não é possível.
+LogSpdSet|O SPD no buffer foi alterado, com somas de verificação certas. Desfazer reverte.

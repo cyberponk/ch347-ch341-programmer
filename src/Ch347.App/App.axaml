@@ -1,0 +1,4 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="Ch347.App.App" RequestedThemeVariant="Light">
+  <Application.Styles><FluentTheme DensityStyle="Compact"><FluentTheme.Palettes><ColorPaletteResources x:Key="Light" Accent="#256F94" /></FluentTheme.Palettes></FluentTheme></Application.Styles>
+</Application>

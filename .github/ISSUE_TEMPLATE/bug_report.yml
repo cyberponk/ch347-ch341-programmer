@@ -1,0 +1,36 @@
+name: Bug report
+description: The program does something wrong. For a chip that doesn't work, use the chip report.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can it be repeated
+      description: Does it also happen in demo mode (Tools > Demo mode)?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      placeholder: e.g. 1.10.0, Windows 11 64 bit
+    validations:
+      required: true
+  - type: dropdown
+    id: board
+    attributes:
+      label: Board
+      options: [CH347 V2.13, another CH347 board, CH341A, demo mode, none]
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        Copy the lines from the window. If a debug log is needed, read it first: it holds parts of what your chip contains.
+      render: text

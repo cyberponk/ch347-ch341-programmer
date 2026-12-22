@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <EmbeddedResource Include="Chips/chips.csv" LogicalName="chips.csv" />
+    <EmbeddedResource Include="Chips/tested.csv" LogicalName="tested.csv" />
+    <EmbeddedResource Include="Lang/*.json" LogicalName="lang.%(Filename)%(Extension)" />
+  </ItemGroup>
+  <ItemGroup><AssemblyMetadata Include="Repository" Value="$(RepositoryUrl)" /></ItemGroup>
+  <ItemGroup><PackageReference Include="System.IO.Hashing" Version="10.0.0" /></ItemGroup>
+</Project>

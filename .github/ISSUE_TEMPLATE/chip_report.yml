@@ -1,0 +1,35 @@
+name: Chip report
+description: A chip works, or it doesn't. Best made with Tools > Report this chip, which fills in the text.
+title: "[Chip] "
+labels: [chip]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. This report is public. Please don't attach what you read from a chip: it may hold keys, passwords or somebody else's firmware.
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: From the program (Tools > Report this chip, or `ch347cli report --chip NAME`).
+      render: text
+    validations:
+      required: true
+  - type: input
+    id: marking
+    attributes:
+      label: What is printed on the chip
+      placeholder: e.g. Winbond 25Q128JVSQ 2231
+  - type: dropdown
+    id: where
+    attributes:
+      label: How was it connected
+      options:
+        - In the socket
+        - With a clip, on a circuit board
+        - Soldered to an adapter
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: For a failure, what you did and what the log said.

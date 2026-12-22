@@ -1,0 +1,6 @@
+type,manufacturer,name,board,level,source
+# Chips somebody tried on real hardware. level: read or write (write = erased or written and compared). source: an issue number or who did it.
+25 FLASH,WINBOND,W25Q128JV-IM,CH347 V2.13,write,author 2026-12-22
+25 FLASH,WINBOND,W25Q128JV-IM,CH341A,write,author 2026-12-22
+24 EEPROM,ATMEL,AT24C256,CH347 V2.13,write,author 2026-12-22
+25 FLASH,XMC,XM25QH64CH,CH347 V2.13,read,author
