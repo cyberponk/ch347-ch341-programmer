@@ -69,7 +69,14 @@ public sealed class Scenarios : IDisposable
         for (int i = 0; i < 3000 && Buf.Length == 0; i++) { Dispatcher.UIThread.RunJobs(); Thread.Sleep(1); }       // the file is loaded in the background
     }
 
-    public void Dispose() { _w.Hide(); File.Delete(_file); L.Set("en"); }
+    /// <summary>A hidden window goes on looking for boards, and would take the ones of the next scenarios.</summary>
+    static void PutAway(MainWindow w)
+    {
+        ((DispatcherTimer)typeof(MainWindow).GetField("_timer", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.GetValue(w)!).Stop();
+        w.Hide();
+    }
+
+    public void Dispose() { PutAway(_w); File.Delete(_file); L.Set("en"); }
 
     T C<T>(string name) where T : Control => _w.FindControl<T>(name)!;
     HexView Hex => C<HexView>("Hex");
@@ -379,7 +386,7 @@ public sealed class Scenarios : IDisposable
             Assert.True(Priv("AscX", n) <= Hex.Bounds.Width, $"{w}: {n} columns are cut off");
             Assert.True(Priv("AscX", n) + 33 * CharWidth + 4 > Hex.Bounds.Width, $"{w}: there was room for more than {n}");
         }
-        Assert.True(seen.Min == 16 && seen.Count >= 5, string.Join(' ', seen));
+        Assert.True(seen.Min == (CharWidth < 7.5 ? 16 : 8) && seen.Count >= 5, string.Join(' ', seen));      // the fonts of Linux are wider than Consolas
 
         // resizing back and forth returns to the same place, and to the very end
         Resize(1080);
@@ -487,7 +494,7 @@ public sealed class Scenarios : IDisposable
         Directory.CreateDirectory(Settings.Folder);
         File.WriteAllText(Path.Combine(Settings.Folder, "settings.json"), """{"Language":null,"LastFolder":null,"ChipType":null,"Manufacturer":null,"ChipName":null,"Board":null}""");
         var w = new MainWindow([]);
-        w.Show(); Dispatcher.UIThread.RunJobs(); w.Hide();
+        w.Show(); Dispatcher.UIThread.RunJobs(); PutAway(w);
         L.Set(null); L.Set("en");
     }
 
@@ -939,8 +946,10 @@ public sealed class Scenarios : IDisposable
             Assert.InRange(map.Bounds.Width, HexPanel.MinMap, HexPanel.MaxMap);
             Assert.Equal(HexView.ColumnsFor(Hex.Bounds.Width + map.Bounds.Width - HexPanel.MinMap, CharWidth), Hex.Columns);
         }
+        double widest = 0;                      // at which width depends on the font
+        for (int w = 900; w <= 1300; w += 10) { Resize(w); widest = Math.Max(widest, map.Bounds.Width); }
+        Assert.Equal(HexPanel.MaxMap, widest);
         Resize(1000);
-        Assert.Equal(HexPanel.MaxMap, map.Bounds.Width);
 
         foreach (int cols in new[] { 8, 16, 24, 48, 256 })
             foreach (int width in new[] { 1, 60, 150, 300 })
@@ -1006,7 +1015,7 @@ public sealed class Scenarios : IDisposable
         Assert.Equal(WindowState.Maximized, second.WindowState);
         var r2 = second.FindControl<Grid>("Rows")!;
         Assert.InRange(r2.RowDefinitions[2].ActualHeight / r2.RowDefinitions[0].ActualHeight, 0.97, 1.03);
-        second.Hide();
+        PutAway(second);
     }
 
     public async Task OnlyWhatIsPossibleIsEnabled()
