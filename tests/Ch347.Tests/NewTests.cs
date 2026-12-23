@@ -689,7 +689,7 @@ public class BootLoaderTests
                 BoardLock.Take(b, 0).Dispose();                                 // another board
             }
             var first = BoardLock.Take(a, 0);                                   // free again
-            _ = Task.Run(async () => { await Task.Delay(100); first.Dispose(); });
+            new Thread(() => { Thread.Sleep(100); first.Dispose(); }).Start();      // not Task.Run: the other tests may keep the whole pool busy
             BoardLock.Take(a, 5000).Dispose();                                  // waits for one that lets go soon
         }
         finally
